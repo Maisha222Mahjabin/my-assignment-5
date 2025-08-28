@@ -1,11 +1,113 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Document</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Emergency Hotline</title>
+<link href="https://cdn.jsdelivr.net/npm/
+daisyui@5" rel="stylesheet" type="text/css"/>
+<script src="https://cdn.jsdelivr.net/npm/
+@tailwindcss/browser@4"></script>
+<!-- External CSS -->
+<link rel="stylesheet" href="./styles/style.css" />
 </head>
-<body>
-                        
+<body class="min-h-screen bg-gray-50 text-gray-900 antialiased
+font-bold">
+<!-- Navbar -->
+  <header class="navbar bg-white shadow">
+    <nav class="container mx-auto flex justify-between items-center p-4">
+<!-- Left side: Logo + Title -->
+      <div class="flex items-center space-x-2">
+        <img src="./assets/logo.png" class="h-[50px]" alt="Logo">
+        <h2 class="text-xl font-bold text-[#006747]">Emergency
+        <br> Service</h2>
+
+      </div>
+      
+      <!-- Right side: Buttons -->
+      <div class="flex items-center space-x-4">
+        <!-- Heart Button -->
+        <button class="btn flex items-center space-x-">
+          <img src="./assets/heart.png" class="h-6" alt="Heart">
+          <span id="heartCount">0</span>
+        </button>
+
+        <!-- Coin Button -->
+        <button class="btn flex items-center space-x-1">
+          <img src="./assets/coin.png" class="h-6" alt="Coin">
+          <span id="coinCount">100</span>
+        </button>
+
+        <!-- Copy Button -->
+        <button id="copyBtn" class="btn btn-green">
+  Copy <span id="copyCount">0</span>
+</button>
+
+      
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-logo">🚑</div>
+    <h1>Get Help Fast — One Tap Away</h1>
+    <p>Life-saving hotlines with instant copy & call.</p>
+  </section>
+
+  <!-- Main -->
+  <main class="container grid lg:grid-cols-12 gap-6">
+    <!-- Card Section -->
+    <section class="lg:col-span-9" id="cardsGrid"></section>
+
+    <!-- History Section -->
+    <aside class="lg:col-span-3 history">
+      <div class="history-header">
+        <h3>🕘 Call History</h3>
+        <button id="clearHistoryBtn">Clear</button>
+      </div>
+      <ul id="historyList"></ul>
+      <div id="historyEmpty">No calls yet.</div>
+    </aside>
+  </main>
+
+  <!-- Templates -->
+  <template id="cardTemplate">
+    <article class="card">
+      <div class="card-top">
+        <button class="heartBtn">💗</button>
+        <div class="card-info">
+          <h3 class="serviceNameBn">সেবা নাম</h3>
+          <p class="serviceNameEn">Service Name (EN)</p>
+        </div>
+        <span class="categoryBadge">Category</span>
+      </div>
+      <div class="card-middle">
+        <div class="serviceIcon">📞</div>
+        <div>
+          <div class="label">Hotline</div>
+          <div class="serviceNumber">0000</div>
+        </div>
+      </div>
+      <div class="card-buttons">
+        <button class="copyBtn">📋 Copy</button>
+        <button class="callBtn">📞 Call</button>
+      </div>
+    </article>
+  </template>
+
+  <template id="historyItemTemplate">
+    <li class="history-item">
+      <div>
+        <div class="historyName">Service</div>
+        <div class="historyNumber">0000</div>
+      </div>
+      <div class="historyTime">--:--</div>
+    </li>
+  </template>
+
+  <!-- External JS -->
+  <script src="./app.js"></script>
 </body>
 </html>
