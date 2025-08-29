@@ -1,98 +1,158 @@
-// Data
+
 const services = [
-  { id: 1, nameBn: "জাতীয় জরুরি সেবা", nameEn: "National Emergency Service", number: "999", category: "Emergency", icon: "🚓" },
-  { id: 2, nameBn: "স্বাস্থ‍্য সেবা", nameEn: "Health Service", number: "16263", category: "Health", icon: "🏥" },
-  { id: 3, nameBn: "দমকল বিভাগ", nameEn: "Fire Service", number: "16163", category: "Fire", icon: "🚒" },
-  { id: 4, nameBn: "নারী ও শিশু সহায়তা", nameEn: "Women & Child Help", number: "109", category: "Support", icon: "👩‍👧" },
-  { id: 5, nameBn: "নাগরিক সেবা", nameEn: "Citizen Service", number: "333", category: "Info", icon: "☎️" },
-  { id: 6, nameBn: "শিশু সহায়তা", nameEn: "Child Help", number: "1098", category: "Support", icon: "🧒" },
+  {
+    nameBn: "জাতীয় জরুরি সেবা",
+    nameEn: "National Emergency",
+    number: "999",
+    category: "সার্বজনীন",
+    iconUrl: "./assets/emergency.png",
+    bgColor: "#ffeaea"
+  },
+  {
+    nameBn: "পুলিশ",
+    nameEn: "Police",
+    number: "999",
+    category: "পুলিশ",
+    iconUrl: "./assets/police.png",
+    bgColor: "#e3f2fd"
+  },
+  {
+    nameBn: "ফায়ার সার্ভিস",
+    nameEn: "Fire Service",
+    number: "999",
+    category: "ফায়ার",
+    iconUrl: "./assets/fire-service.png",
+    bgColor: "#ffebee"
+  },
+  {
+    nameBn: "অ্যাম্বুলেন্স",
+    nameEn: "Ambulance",
+    number: "1994-999999",
+    category: "স্বাস্থ্য",
+    iconUrl: "./assets/ambulance.png",
+    bgColor: "#fffde7"
+  },
+  {
+    nameBn: "নারী ও শিশু সহায়তা",
+    nameEn: "Women & Child Helpline",
+    number: "109",
+    category: "সহায়তা",
+    iconUrl: "./assets/emergency.png",
+    bgColor: "#fff3e0"
+  },
+  {
+    nameBn: "দুদক",
+    nameEn: "Anti-Corruption",
+    number: "106",
+    category: "সহকারি",
+    iconUrl: "./assets/emergency.png",
+    bgColor: "#ede7f6"
+  },
+  {
+    nameBn: "বিদ্যুৎ বিভ্রাট",
+    nameEn: "Electricity Outage",
+    number: "16216",
+    category: "বিদ্যুৎ",
+    iconUrl: "./assets/emergency.png",
+    bgColor: "#e8f5e9"
+  },
+  {
+    nameBn: "ব্রাক",
+    nameEn: "Brac",
+    number: "16445",
+    category: "এনজিও",
+    iconUrl: "./assets/brac.png",
+    bgColor: "#fce4ec"
+  },
+  {
+    nameBn: "বাংলাদেশ রেলওয়ে",
+    nameEn: "Bangladesh Railway",
+    number: "163",
+    category: "পরিবহন",
+    iconUrl: "./assets/Bangladesh-railway.png",
+    bgColor: "#e0f7fa"
+  }
 ];
 
-let coins = 100, hearts = 0, copies = 0;
-
 const cardsGrid = document.getElementById("cardsGrid");
-const cardTpl = document.getElementById("cardTemplate");
-const historyTpl = document.getElementById("historyItemTemplate");
+const historyList = document.getElementById("historyList");
+const historyEmpty = document.getElementById("historyEmpty");
+const clearBtn = document.getElementById("clearHistoryBtn");
 
-const coinCountEl = document.getElementById("coinCount");
-const heartCountEl = document.getElementById("heartCount");
-const copyCountEl = document.getElementById("copyCount");
-const historyListEl = document.getElementById("historyList");
-const historyEmptyEl = document.getElementById("historyEmpty");
+// Render service cards
+services.forEach(service => {
+  const card = document.createElement("article");
+  card.className = "card";
 
-// Utils
-function getLocalTime() {
-  return new Date().toLocaleString();
-}
-function showAlert(msg) { alert(msg); }
-async function copyText(text) {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch { return false; }
-}
+  // fallback color
+  const bgColor = service.bgColor || "#f5f5f5";
 
-// Render card
-function renderCard(s) {
-  const node = cardTpl.content.cloneNode(true);
-  node.querySelector(".serviceNameBn").textContent = s.nameBn;
-  node.querySelector(".serviceNameEn").textContent = s.nameEn;
-  node.querySelector(".serviceNumber").textContent = s.number;
-  node.querySelector(".categoryBadge").textContent = s.category;
-  node.querySelector(".serviceIcon").textContent = s.icon;
+  card.innerHTML = `
+    <div class="card-top">
+      <div class="icon-box" style="background:${bgColor}">
+        <img src="${service.iconUrl}" alt="${service.nameEn}">
+      </div>
+      <!-- Heart Button -->
+      <button class="heartBtn" aria-label="Add to favorites">
+        <i class="fa-regular fa-heart"></i>
 
-  // Heart
-  node.querySelector(".heartBtn").addEventListener("click", () => {
-    hearts++; heartCountEl.textContent = hearts;
+
+      </button>
+    </div>
+
+    <div>
+      <h3 class="serviceNameBn">${service.nameBn}</h3>
+      <p class="serviceNameEn">${service.nameEn}</p>
+    </div>
+
+    <div>
+      <div class="serviceNumber">${service.number}</div>
+      <span class="categoryBadge">${service.category}</span>
+    </div>
+
+    <div class="card-buttons">
+      <button class="copyBtn"><i class="fa-solid fa-copy"></i> Copy</button>
+      <button class="callBtn"><i class="fa-solid fa-phone"></i> Call</button>
+    </div>
+  `;
+
+  // Copy button
+  card.querySelector(".copyBtn").addEventListener("click", () => {
+    navigator.clipboard.writeText(service.number);
+    alert(`Copied: ${service.number}`);
   });
 
-    // Copy count functionality
-    let copyCount = 0;
-    document.getElementById("copyBtn").addEventListener("click", function() {
-      copyCount++;
-      document.getElementById("copyCount").textContent = copyCount;
-    });
-
-
-  // Copy
-  node.querySelector(".copyBtn").addEventListener("click", async () => {
-    const ok = await copyText(s.number);
-    if (ok) {
-      copies++; copyCountEl.textContent = copies;
-      showAlert(`Copied ${s.number} (${s.nameEn})`);
-    }
+  // Call button
+  card.querySelector(".callBtn").addEventListener("click", () => {
+    addHistory(service);
   });
 
-  // Call
-  node.querySelector(".callBtn").addEventListener("click", () => {
-    if (coins < 20) {
-      showAlert("Not enough coins!");
-      return;
-    }
-    coins -= 20; coinCountEl.textContent = coins;
-    showAlert(`Calling ${s.nameEn} (${s.number})`);
-    addHistory(s.nameEn, s.number, getLocalTime());
-  });
-
-  cardsGrid.appendChild(node);
-}
+  cardsGrid.appendChild(card);
+});
 
 // Add history item
-function addHistory(name, number, time) {
-  const node = historyTpl.content.cloneNode(true);
-  node.querySelector(".historyName").textContent = name;
-  node.querySelector(".historyNumber").textContent = number;
-  node.querySelector(".historyTime").textContent = time;
-  historyListEl.prepend(node);
-  historyEmptyEl.style.display = "none";
+function addHistory(service) {
+  historyEmpty.style.display = "none";
+
+  const li = document.createElement("li");
+  li.className = "history-item";
+
+  const now = new Date();
+  const time = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+  li.innerHTML = `
+    <div>
+      <div class="historyName">${service.nameBn}</div>
+      <div class="historyNumber">${service.number}</div>
+    </div>
+    <div class="historyTime">${time}</div>
+  `;
+
+  historyList.prepend(li);
 }
 
 // Clear history
-document.getElementById("clearHistoryBtn").addEventListener("click", () => {
-  historyListEl.innerHTML = "";
-  historyEmptyEl.style.display = "block";
+clearBtn.addEventListener("click", () => {
+  historyList.innerHTML = "";
+  historyEmpty.style.display = "block";
 });
-
-// Init
-services.forEach(s => renderCard(s));
-

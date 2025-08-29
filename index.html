@@ -4,6 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Emergency Hotline</title>
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link href="https://cdn.jsdelivr.net/npm/
 daisyui@5" rel="stylesheet" type="text/css"/>
 <script src="https://cdn.jsdelivr.net/npm/
@@ -42,27 +45,35 @@ font-bold">
         <button id="copyBtn" class="btn btn-green">
   Copy <span id="copyCount">0</span>
 </button>
-
-      
-        </button>
       </div>
     </nav>
   </header>
 
   <!-- Hero -->
-  <section class="hero">
-    <div class="hero-logo">🚑</div>
-    <h1>Get Help Fast — One Tap Away</h1>
-    <p>Life-saving hotlines with instant copy & call.</p>
-  </section>
-
+<section class="hero bg-gradient-to-r from-[#013223] via-[#006747] to-[#013223] py-16 text-center text-white">
+  <div class="max-w-1xl mx-auto px-4">
+    
+    <!-- Logo -->
+    <div class="hero-logo mb-6 flex justify-center">
+      <img src="./assets/logo-dark.png" alt="Government Logo" class="h-20">
+    </div>
+  <h1 class="text-2xl md:text-2xl font-bold mb-3">
+     জরুরি সেবা ডিরেক্টরি</h1>
+<p class="text-lg md:text-xl leading-relaxed opacity-90">
+      Government Emergency Services at Your Fingertip – 
+      A Project by Government of the People’s Republic of Bangladesh
+    </p>
+  </div>
+</section>
+<body>
   <!-- Main -->
-  <main class="container grid lg:grid-cols-12 gap-6">
+  <main class="container">
+    
     <!-- Card Section -->
-    <section class="lg:col-span-9" id="cardsGrid"></section>
+    <section class="cards" id="cardsGrid"></section>
 
     <!-- History Section -->
-    <aside class="lg:col-span-3 history">
+    <aside class="history">
       <div class="history-header">
         <h3>🕘 Call History</h3>
         <button id="clearHistoryBtn">Clear</button>
@@ -72,42 +83,17 @@ font-bold">
     </aside>
   </main>
 
-  <!-- Templates -->
-  <template id="cardTemplate">
-    <article class="card">
-      <div class="card-top">
-        <button class="heartBtn">💗</button>
-        <div class="card-info">
-          <h3 class="serviceNameBn">সেবা নাম</h3>
-          <p class="serviceNameEn">Service Name (EN)</p>
-        </div>
-        <span class="categoryBadge">Category</span>
-      </div>
-      <div class="card-middle">
-        <div class="serviceIcon">📞</div>
-        <div>
-          <div class="label">Hotline</div>
-          <div class="serviceNumber">0000</div>
-        </div>
-      </div>
-      <div class="card-buttons">
-        <button class="copyBtn">📋 Copy</button>
-        <button class="callBtn">📞 Call</button>
-      </div>
-    </article>
-  </template>
-
-  <template id="historyItemTemplate">
-    <li class="history-item">
-      <div>
-        <div class="historyName">Service</div>
-        <div class="historyNumber">0000</div>
-      </div>
-      <div class="historyTime">--:--</div>
-    </li>
-  </template>
-
-  <!-- External JS -->
   <script src="./app.js"></script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
