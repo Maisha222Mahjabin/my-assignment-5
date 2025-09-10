@@ -16,9 +16,7 @@
 }
 
 
-.btn:hover {
-  background-color:white 
-}
+
 btn-green {
   background-color:#29A74A; /* Tailwind green-500 */
   
