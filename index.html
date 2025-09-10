@@ -5,85 +5,86 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Emergency Hotline</title>
 
-<!-- Font Awesome -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-<link href="https://cdn.jsdelivr.net/npm/
-daisyui@5" rel="stylesheet" type="text/css"/>
-<script src="https://cdn.jsdelivr.net/npm/
-@tailwindcss/browser@4"></script>
-<!-- External CSS -->
-<link rel="stylesheet" href="./styles/style.css" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <!-- DaisyUI + Tailwind -->
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5/dist/full.css" rel="stylesheet" type="text/css"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="./styles/style.css" />
 </head>
-<body class="min-h-screen bg-gray-50 text-gray-900 antialiased
-font-bold">
+<body class="min-h-screen bg-gray-50 text-gray-900 antialiased font-bold">
+
 <!-- Navbar -->
-  <header class="navbar bg-white shadow">
-    <nav class="container mx-auto flex justify-between items-center p-4">
-<!-- Left side: Logo + Title -->
-      <div class="flex items-center space-x-2">
-        <img src="./assets/logo.png" class="h-[50px]" alt="Logo">
-        <h2 class="text-xl font-bold text-[#006747]">Emergency
-        <br> Service</h2>
-
-      </div>
-      
-      <!-- Right side: Buttons -->
-      <div class="flex items-center space-x-4">
-        <!-- Heart Button -->
-        <button class="btn flex items-center space-x-">
-          <img src="./assets/heart.png" class="h-6" alt="Heart">
-          <span id="heartCount">0</span>
-        </button>
-
-        <!-- Coin Button -->
-        <button class="btn flex items-center space-x-1">
-          <img src="./assets/coin.png" class="h-6" alt="Coin">
-          <span id="coinCount">100</span>
-        </button>
-
-        <!-- Copy Button -->
-        <button id="copyBtn" class="btn btn-green">
-  Copy <span id="copyCount">0</span>
-</button>
-      </div>
-    </nav>
-  </header>
-
-  <!-- Hero -->
-<section class="hero bg-gradient-to-r from-[#013223] via-[#006747] to-[#013223] py-16 text-center text-white">
-  <div class="max-w-1xl mx-auto px-4">
+<header class="navbar bg-white shadow sticky top-0 z-50">
+  <nav class="container mx-auto flex flex-wrap justify-between items-center p-4">
+    <!-- Left: Logo + Title -->
+    <div class="flex items-center space-x-2">
+      <img src="./assets/logo.png" class="h-[50px]" alt="Logo">
+      <h2 class="text-lg md:text-xl font-bold text-[#006747] leading-tight">
+        Emergency <br> Service
+      </h2>
+    </div>
     
-    <!-- Logo -->
+    <!-- Right: Buttons -->
+    <div class="flex items-center space-x-4">
+      <!-- Heart Button -->
+      <button id="heartBtn" class="btn flex items-center space-x-2">
+        <img src="./assets/heart.png" class="h-6" alt="Heart">
+        <span id="heartCount">0</span>
+      </button>
+
+      <!-- Coin Button -->
+      <button class="btn flex items-center space-x-1">
+        <img src="./assets/coin.png" class="h-6" alt="Coin">
+        <span id="coinCount">100</span>
+      </button>
+
+      <!-- Copy Button -->
+      <button id="copyBtn" class="btn bg-[#00A63E] text-white ">
+        Copy <span id="copyCount">0</span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<!-- Hero -->
+<section class="hero bg-gradient-to-r from-[#013223] via-[#006747] to-[#013223] py-16 text-center text-white">
+  <div class="max-w-2xl mx-auto px-4">
     <div class="hero-logo mb-6 flex justify-center">
       <img src="./assets/logo-dark.png" alt="Government Logo" class="h-20">
     </div>
-  <h1 class="text-2xl md:text-2xl font-bold mb-3">
-     জরুরি সেবা ডিরেক্টরি</h1>
-<p class="text-lg md:text-xl leading-relaxed opacity-90">
+    <h1 class="text-2xl md:text-3xl font-bold mb-3">জরুরি সেবা ডিরেক্টরি</h1>
+    <p class="text-base md:text-lg leading-relaxed opacity-90">
       Government Emergency Services at Your Fingertip – 
       A Project by Government of the People’s Republic of Bangladesh
     </p>
   </div>
 </section>
-<body>
-  <!-- Main -->
-  <main class="container">
+
+<!-- Main -->
+<main class="container mx-auto p-4 grid grid-cols-1 md:grid-cols-3 gap-6">
+  
+  <!-- Card Section -->
+<section class="cards space-y-4 md:col-span-2" id="cardsGrid">
+  </section>
+
+  <!-- History Section -->
+  <aside class="history bg-white shadow-md p-4 rounded-xl">
+    <div class="flex justify-between items-center mb-2">
+      <h3 class="font-bold">🕘 Call History</h3>
+      <button id="clearHistoryBtn" class="text-white bg-[#00A63E] px-4 py-1 rounded-full">
+  Clear
+</button>
+    </div>
+    <ul id="historyList" class="space-y-1 text-sm"></ul>
+    <div id="historyEmpty" class="text-[#5C5C5C]">No calls yet.</div>
     
-    <!-- Card Section -->
-    <section class="cards" id="cardsGrid"></section>
-
-    <!-- History Section -->
-    <aside class="history">
-      <div class="history-header">
-        <h3>🕘 Call History</h3>
-        <button id="clearHistoryBtn">Clear</button>
-      </div>
-      <ul id="historyList"></ul>
-      <div id="historyEmpty">No calls yet.</div>
-    </aside>
-  </main>
-
-  <script src="./app.js"></script>
+  </aside>
+</main>
+<script src="./app.js"></script>
 </body>
 </html>
 

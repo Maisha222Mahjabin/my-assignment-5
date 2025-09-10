@@ -1,4 +1,3 @@
-
 const services = [
   {
     nameBn: "জাতীয় জরুরি সেবা",
@@ -8,7 +7,7 @@ const services = [
     iconUrl: "./assets/emergency.png",
     bgColor: "#ffeaea"
   },
-  {
+   {
     nameBn: "পুলিশ",
     nameEn: "Police",
     number: "999",
@@ -79,80 +78,118 @@ const historyList = document.getElementById("historyList");
 const historyEmpty = document.getElementById("historyEmpty");
 const clearBtn = document.getElementById("clearHistoryBtn");
 
-// Render service cards
+const heartBtn = document.getElementById("heartBtn");
+const heartCount = document.getElementById("heartCount");
+const coinCount = document.getElementById("coinCount");
+const copyBtnNav = document.getElementById("copyBtn");
+const copyCountNav = document.getElementById("copyCount");
+
 services.forEach(service => {
   const card = document.createElement("article");
-  card.className = "card";
+  card.className = "card bg-white shadow-md rounded-xl p-4 flex flex-col space-y-3";
 
-  // fallback color
   const bgColor = service.bgColor || "#f5f5f5";
 
   card.innerHTML = `
-    <div class="card-top">
-      <div class="icon-box" style="background:${bgColor}">
-        <img src="${service.iconUrl}" alt="${service.nameEn}">
-      </div>
-      <!-- Heart Button -->
-      <button class="heartBtn" aria-label="Add to favorites">
-        <i class="fa-regular fa-heart"></i>
+<div class="flex justify-between items-start">
+<div class="icon-box w-12 h-12 flex items-center justify-center rounded-lg" style="background:${bgColor}">
+<img src="${service.iconUrl}" alt="${service.nameEn}" class="h-8 w-8">
+</div>
+<button class="heartBtn text-black" aria-label="Add to favorites">
+<i class="fa-regular fa-heart"></i>
+</button>
+    </div>
 
+    <div>
+<h3 class="serviceNameBn font-bold">${service.nameBn}</h3>
+      <p class="serviceNameEn text-[#5C5C5C]">${service.nameEn}</p>
+    </div>
 
+<div class="flex  flex-col items-start ">
+<div class="serviceNumber font-bold">${service.number}</div>
+<span class="categoryBadge bg-gray-200 text-xs px-2 py-1 rounded-mt-1">${service.category}</span>
+    </div>
+
+    <div class="card-buttons flex justify-between space-x-2">
+      <button class="copyBtn bg-white border border-gray-300 text-black px-3 py-1 rounded flex items-center space-x-1">
+        <i class="fa-solid fa-copy"></i> <span>Copy</span>
       </button>
-    </div>
-
-    <div>
-      <h3 class="serviceNameBn">${service.nameBn}</h3>
-      <p class="serviceNameEn">${service.nameEn}</p>
-    </div>
-
-    <div>
-      <div class="serviceNumber">${service.number}</div>
-      <span class="categoryBadge">${service.category}</span>
-    </div>
-
-    <div class="card-buttons">
-      <button class="copyBtn"><i class="fa-solid fa-copy"></i> Copy</button>
-      <button class="callBtn"><i class="fa-solid fa-phone"></i> Call</button>
+      <button class="callBtn" style="background:#00A63E; color:white; padding:0.25rem 0.75rem; border-radius:0.375rem; display:flex; align-items:center; gap:0.25rem;">
+        <i class="fa-solid fa-phone"></i> <span>Call</span>
+      </button>
     </div>
   `;
 
-  // Copy button
+  // Copy button (inside card)
   card.querySelector(".copyBtn").addEventListener("click", () => {
     navigator.clipboard.writeText(service.number);
     alert(`Copied: ${service.number}`);
+    copyCountNav.textContent = parseInt(copyCountNav.textContent) + 1;
   });
 
-  // Call button
+  // Call button (inside card)
   card.querySelector(".callBtn").addEventListener("click", () => {
-    addHistory(service);
+    const coins = parseInt(coinCount.textContent);
+
+    if (coins < 20) {
+      alert("⚠️ Not enough coins! You need at least 20.");
+      return;
+    }
+
+    if (confirm(`📞 Do you want to call ${service.nameBn} (${service.number})?`)) {
+      coinCount.textContent = coins - 20;
+      addHistory(service);
+      alert(`✅ Calling ${service.nameBn} at ${service.number}...`);
+    }
+  });
+
+  // Heart button (inside card)
+  card.querySelector(".heartBtn").addEventListener("click", () => {
+    heartCount.textContent = parseInt(heartCount.textContent) + 1;
   });
 
   cardsGrid.appendChild(card);
 });
 
-// Add history item
+// ======================
+// History Functions
+// ======================
 function addHistory(service) {
   historyEmpty.style.display = "none";
 
   const li = document.createElement("li");
-  li.className = "history-item";
+  li.className = "history-item flex justify-between border-b py-1 text-sm";
 
   const now = new Date();
   const time = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
   li.innerHTML = `
     <div>
-      <div class="historyName">${service.nameBn}</div>
-      <div class="historyNumber">${service.number}</div>
+      <div class="historyName font-bold">${service.nameBn}</div>
+      <div class="historyNumber text-[#5C5C5C]">${service.number}</div>
     </div>
-    <div class="historyTime">${time}</div>
+    <div class="historyTime text-[#5C5C5C]">${time}</div>
   `;
 
   historyList.prepend(li);
 }
 
-// Clear history
 clearBtn.addEventListener("click", () => {
   historyList.innerHTML = "";
   historyEmpty.style.display = "block";
 });
+
+heartBtn.addEventListener("click", () => {
+  heartCount.textContent = parseInt(heartCount.textContent) + 1;
+});
+
+// Navbar copy button
+copyBtnNav.addEventListener("click", () => {
+  const hotline = "999"; // default quick copy
+  navigator.clipboard.writeText(hotline);
+  alert("Hotline copied: " + hotline);
+  copyCountNav.textContent = parseInt(copyCountNav.textContent) + 1;
+});
+
+  
+
