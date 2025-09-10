@@ -68,7 +68,7 @@ const services = [
     nameEn: "Bangladesh Railway",
     number: "163",
     category: "পরিবহন",
-    iconUrl: "./assets/Bangladesh-railway.png",
+    iconUrl: "./assets/Bangladesh-Railway.png",
     bgColor: "#e0f7fa"
   }
 ];
